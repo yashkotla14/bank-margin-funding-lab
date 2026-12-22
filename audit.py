@@ -1,8 +1,11 @@
 """Recreate historical quality counts and validate the published vintage."""
+
 from prepare import load, rows, out, json
 
 manifest = load()
-assert manifest == json.loads((out / "sources.json").read_text()), "Source vintage changed"
+assert manifest == json.loads(
+    (out / "sources.json").read_text()
+), "Source vintage changed"
 counts = rows("""
     with filings as (
       select *,
@@ -24,10 +27,20 @@ counts = rows("""
     from checked
 """)[0]
 print(counts)
-assert counts == dict(insured=146968, excluded=33, rounding=4562, invalid_efficiency=117,
-                      gaps=316, silent_gaps=109, discrepancies=0)
-anchor = rows("""select REPDTE,NIMQ,INTINQ,EINTXQ,ERNAST2,NIMYQ from bank
-                 where CERT=628 and REPDTE in ('20250331','20250630') order by REPDTE""")
+assert counts == dict(
+    insured=146968,
+    excluded=33,
+    rounding=4562,
+    invalid_efficiency=117,
+    gaps=316,
+    silent_gaps=109,
+    discrepancies=0,
+)
+anchor = rows(
+    """select REPDTE,NIMQ,INTINQ,EINTXQ,ERNAST2,NIMYQ from bank
+                 where CERT=628 and REPDTE in ('20250331','20250630') order by REPDTE"""
+)
 assert [list(r.values())[1:] for r in anchor] == [
-    [23968000,40624000,16656000,3180275500,3.01],
-    [23895000,41286000,17391000,3335744500,2.87]]
+    [23968000, 40624000, 16656000, 3180275500, 3.01],
+    [23895000, 41286000, 17391000, 3335744500, 2.87],
+]
