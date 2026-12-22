@@ -9,14 +9,14 @@ import './style.css'
 
 function Attribution({a,b}:{a:Bank,b:Bank}){
  const amounts=Object.values(bridge(a,b)),max=Math.max(...amounts.map(Math.abs),1)
- return <section id="bridge"><h2>What changed earnings?</h2>
+ return <section id="bridge"><h2>What changed net interest income?</h2>
  <p>Quarterly net interest income · {period(a.REPDTE)} to {period(b.REPDTE)}</p>
  {flagged(a)||flagged(b)?<p className="warning">Bridge withheld. A merger or closure code or filing discrepancy affects this comparison. Review both filings before attributing changes.</p>:<>
  {['Asset volume','Asset yield','Funding cost','Interaction'].map((name,i)=>{
  const v=amounts[i]!,w=50*Math.abs(v)/max
  return <div className="bar" key={name}><span>{name}</span><div><i style={{width:w+'%',left:(v<0?50-w:50)+'%',background:v<0?'#cc653f':'#008470'}}/></div><b>{v>0?'+':''}{money(v)}</b></div>})}
  <div className="sum">Net change <strong>{money(b.NIMQ-a.NIMQ)}</strong></div></>}
- <details><summary>Check the calculation</summary>{[a,b].map(r=><p key={r.REPDTE}>{period(r.REPDTE)} · {money(r.INTINQ)} earned − {money(r.EINTXQ)} paid = {money(r.NIMQ)}. Event {r.ACTEVT??'none'}, YTD difference gap {money(r.gap)}.</p>)}<p>Volume uses prior margin. Yield and funding changes use prior average earning assets. Interaction captures both changing together. Mix and pricing are combined within rates. Display rounding can affect sums.</p></details>
+ <details><summary>Check the calculation</summary>{[a,b].map(r=><p key={r.REPDTE}>{period(r.REPDTE)} · {money(r.INTINQ)} earned − {money(r.EINTXQ)} paid = {money(r.NIMQ)}. Event {r.ACTEVT??'none'}, YTD difference gap ${(r.gap/1000).toLocaleString("en-US")}M.</p>)}<p>Asset yield {sign((yieldRate(b)-yieldRate(a))*100)} · Funding cost {sign((cost(b)-cost(a))*100)}.</p><p>Volume uses prior margin. Yield and funding changes use prior average earning assets. Interaction captures both changing together. Mix and pricing are combined within rates. Display rounding can affect sums.</p></details>
  </section>
 }
 
@@ -35,18 +35,19 @@ function App({data}:{data:Book}){
  const a=historyRows[i-1]!,b=historyRows[i]!,n=data.nation[i]!
  const {shock,mix}=state, scenario=stress(b,shock,mix)
  const peer=benchmark(b.peers),blocked=flagged(a)||flagged(b)
- const delta=b.NIMQ-a.NIMQ,dy=yieldRate(b)-yieldRate(a),dc=cost(b)-cost(a)
+ const delta=b.NIMQ-a.NIMQ
  const change=(margin(b)-margin(a))*100
  useEffect(()=>{history.replaceState(null,'','?bank='+id+'&quarter='+n.REPDTE+'&shock='+shock+'&mix='+mix+location.hash)},[id,n,shock,mix])
- const action=dc>0?'Review deposit renewal pricing before raising rates across the book.':'Stress-test renewal pricing before relying on cheaper funding.'
+ const action='Review renewal pricing on '+billion(b.DEPIDOM)+' of interest-bearing domestic deposits.'
+ const diff=(v:number)=>money(Math.abs(v))+(v>=0?' more':' less')
  return <>
  <header><nav><strong><span className="logo">▂▅▇</span> Margin & Funding Lab</strong><a href="#scenario">Stress test ↓</a><a download={'FDIC-'+id+'-'+b.REPDTE+'.csv'} href={'data:text/csv;charset=utf-8,'+encodeURIComponent(csv(a,b,n,shock,mix,blocked))}>↓ Evidence CSV</a></nav></header>
  <main><div className="filters"><div><small>Quarterly treasury brief</small><h1>Margin review</h1></div>
  <label>Insured bank<select value={id} onChange={e=>set({...state,id:+e.target.value})}>{choices.map(r=><option key={r.CERT} value={r.CERT}>{r.NAME}</option>)}</select></label>
  <label>Quarter<select value={b.REPDTE} onChange={e=>set({...state,date:e.target.value})}>{data.nation.slice(1).reverse().map(r=><option key={r.REPDTE} value={r.REPDTE}>{period(r.REPDTE)}</option>)}</select></label></div>
  <article><div><small>{b.NAME} · FDIC {id} / {period(b.REPDTE)}</small>
- <h2>{blocked?'Review filing changes before comparing earnings.':<>Interest earnings {delta>=0?'rose':'fell'} {money(Math.abs(delta))}.</>}</h2>
- {blocked?<p>Structural activity or a filing gap affects this quarter or the prior one. See the filing evidence below.</p>:<p>Asset yield {sign(dy*100)} · Funding cost {sign(dc*100)}. {action}</p>}
+ <h2>{blocked?'Review filing changes before comparing earnings.':<>Net interest income {delta>=0?'rose':'fell'} {money(Math.abs(delta))}.</>}</h2>
+ {blocked?<p>Structural activity or a filing gap affects this quarter or the prior one. See the filing evidence below.</p>:<p>The bank earned {diff(b.INTINQ-a.INTINQ)} in interest and paid {diff(b.EINTXQ-a.EINTXQ)} than last quarter. {action}</p>}
  <a href="#bridge">See the evidence →</a></div>
  <div className="hero"><small>Net interest margin</small><strong>{pct(margin(b))}</strong>{blocked?'Comparison withheld':sign(change)+' vs prior quarter'}</div></article>
  <div className="metrics">{[['Net interest income',money(b.NIMQ),'This quarter'],['Asset yield',pct(yieldRate(b)),'Interest earned'],['Funding cost',pct(cost(b)),'Interest paid'],['Noninterest deposits',pct(freeShare(b)),'Of domestic deposits'],['Return on assets',pct(b.ROAQ),'Annualized'],['Efficiency ratio',pct(100*b.EEFFQ/b.IEFFQ),'Expense / revenue']].map(([name,v,sub])=><div key={name}>{name}<strong>{v}</strong><span>{sub}</span></div>)}</div>
