@@ -1,0 +1,219 @@
+[
+  {
+    "date": "20190331",
+    "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20190331&fields=CERT,NAME,REPDTE,INSALL,BKCLASS,ACTEVT,ASSET,LNLSNET,DEPDOM,DEPIDOM,DEPNIDOM,NIMQ,NIMYQ,ERNAST2,INTINQ,EINTXQ,ROAQ,EEFFQ,IEFFQ,NIM,FOR&limit=10000",
+    "records": 5428,
+    "index": "risview_20261119164126",
+    "sha256": "76d38d88c5e333238944f3636cfe499dc1c131888e22b98e1a27f6db08eda3f6"
+  },
+  {
+    "date": "20190630",
+    "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20190630&fields=CERT,NAME,REPDTE,INSALL,BKCLASS,ACTEVT,ASSET,LNLSNET,DEPDOM,DEPIDOM,DEPNIDOM,NIMQ,NIMYQ,ERNAST2,INTINQ,EINTXQ,ROAQ,EEFFQ,IEFFQ,NIM,FOR&limit=10000",
+    "records": 5369,
+    "index": "risview_20261119164126",
+    "sha256": "e5b80581647feb55e0d7a2ae3cc360767b6ae14dcdd8f163618d364f49972f8e"
+  },
+  {
+    "date": "20190930",
+    "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20190930&fields=CERT,NAME,REPDTE,INSALL,BKCLASS,ACTEVT,ASSET,LNLSNET,DEPDOM,DEPIDOM,DEPNIDOM,NIMQ,NIMYQ,ERNAST2,INTINQ,EINTXQ,ROAQ,EEFFQ,IEFFQ,NIM,FOR&limit=10000",
+    "records": 5325,
+    "index": "risview_20261119164126",
+    "sha256": "44aad6b090ad4617e46cdccba06de8e494c606a79c4d7220390a70d86e344d59"
+  },
+  {
+    "date": "20191231",
+    "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20191231&fields=CERT,NAME,REPDTE,INSALL,BKCLASS,ACTEVT,ASSET,LNLSNET,DEPDOM,DEPIDOM,DEPNIDOM,NIMQ,NIMYQ,ERNAST2,INTINQ,EINTXQ,ROAQ,EEFFQ,IEFFQ,NIM,FOR&limit=10000",
+    "records": 5244,
+    "index": "risview_20261119164126",
+    "sha256": "cb84348a7ef7be42822afc7874027a28550c650dae61cb5670181b05f5f7fae2"
+  },
+  {
+    "date": "20200331",
+    "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20200331&fields=CERT,NAME,REPDTE,INSALL,BKCLASS,ACTEVT,ASSET,LNLSNET,DEPDOM,DEPIDOM,DEPNIDOM,NIMQ,NIMYQ,ERNAST2,INTINQ,EINTXQ,ROAQ,EEFFQ,IEFFQ,NIM,FOR&limit=10000",
+    "records": 5182,
+    "index": "risview_20261119164126",
+    "sha256": "6c01f13bc16f1d87794964ed5492fec7dd6f2dc05a5e782c3df38f3578da3580"
+  },
+  {
+    "date": "20200630",
+    "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20200630&fields=CERT,NAME,REPDTE,INSALL,BKCLASS,ACTEVT,ASSET,LNLSNET,DEPDOM,DEPIDOM,DEPNIDOM,NIMQ,NIMYQ,ERNAST2,INTINQ,EINTXQ,ROAQ,EEFFQ,IEFFQ,NIM,FOR&limit=10000",
+    "records": 5131,
+    "index": "risview_20261119164126",
+    "sha256": "65dbd4f8594e310dec210d3378c27b66a11eda5e24cc5512562b5cf9bc056532"
+  },
+  {
+    "date": "20200930",
+    "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20200930&fields=CERT,NAME,REPDTE,INSALL,BKCLASS,ACTEVT,ASSET,LNLSNET,DEPDOM,DEPIDOM,DEPNIDOM,NIMQ,NIMYQ,ERNAST2,INTINQ,EINTXQ,ROAQ,EEFFQ,IEFFQ,NIM,FOR&limit=10000",
+    "records": 5098,
+    "index": "risview_20261119164126",
+    "sha256": "85b451491b7dda2ead8f2c330d0b74890a18894207317172746fab78e0c85a66"
+  },
+  {
+    "date": "20201231",
+    "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20201231&fields=CERT,NAME,REPDTE,INSALL,BKCLASS,ACTEVT,ASSET,LNLSNET,DEPDOM,DEPIDOM,DEPNIDOM,NIMQ,NIMYQ,ERNAST2,INTINQ,EINTXQ,ROAQ,EEFFQ,IEFFQ,NIM,FOR&limit=10000",
+    "records": 5067,
+    "index": "risview_20261119164126",
+    "sha256": "18df15f9135dd1a071c7d642e9e93cfa983da355e2b8ecec3dacd8cebee15964"
+  },
+  {
+    "date": "20210331",
+    "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20210331&fields=CERT,NAME,REPDTE,INSALL,BKCLASS,ACTEVT,ASSET,LNLSNET,DEPDOM,DEPIDOM,DEPNIDOM,NIMQ,NIMYQ,ERNAST2,INTINQ,EINTXQ,ROAQ,EEFFQ,IEFFQ,NIM,FOR&limit=10000",
+    "records": 5044,
+    "index": "risview_20261119164126",
+    "sha256": "5b18d33057d31b0e1faa2ed8843028347ab5be6f9a7ad05f1c8ada4d0ef1f48f"
+  },
+  {
+    "date": "20210630",
+    "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20210630&fields=CERT,NAME,REPDTE,INSALL,BKCLASS,ACTEVT,ASSET,LNLSNET,DEPDOM,DEPIDOM,DEPNIDOM,NIMQ,NIMYQ,ERNAST2,INTINQ,EINTXQ,ROAQ,EEFFQ,IEFFQ,NIM,FOR&limit=10000",
+    "records": 5015,
+    "index": "risview_20261119164126",
+    "sha256": "9e3b7af2103e60b1516a7250773da939e427b5aaa771ced2c14412ecf1e74fab"
+  },
+  {
+    "date": "20210930",
+    "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20210930&fields=CERT,NAME,REPDTE,INSALL,BKCLASS,ACTEVT,ASSET,LNLSNET,DEPDOM,DEPIDOM,DEPNIDOM,NIMQ,NIMYQ,ERNAST2,INTINQ,EINTXQ,ROAQ,EEFFQ,IEFFQ,NIM,FOR&limit=10000",
+    "records": 4979,
+    "index": "risview_20261119164126",
+    "sha256": "efb2206ee8e68b6df0b2486ad541d4dd60bed2786a551511da36e585c8485685"
+  },
+  {
+    "date": "20211231",
+    "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20211231&fields=CERT,NAME,REPDTE,INSALL,BKCLASS,ACTEVT,ASSET,LNLSNET,DEPDOM,DEPIDOM,DEPNIDOM,NIMQ,NIMYQ,ERNAST2,INTINQ,EINTXQ,ROAQ,EEFFQ,IEFFQ,NIM,FOR&limit=10000",
+    "records": 4904,
+    "index": "risview_20261119164126",
+    "sha256": "18ed47facbdf9f0adcc90a449f3fccf676870b24a79a0cba226e9ce24fa7c932"
+  },
+  {
+    "date": "20220331",
+    "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20220331&fields=CERT,NAME,REPDTE,INSALL,BKCLASS,ACTEVT,ASSET,LNLSNET,DEPDOM,DEPIDOM,DEPNIDOM,NIMQ,NIMYQ,ERNAST2,INTINQ,EINTXQ,ROAQ,EEFFQ,IEFFQ,NIM,FOR&limit=10000",
+    "records": 4861,
+    "index": "risview_20261119164126",
+    "sha256": "82cac23b3a2096d9fa91fba6ef8b5fc5939e2cea96dd2a32a00cd37b960673ab"
+  },
+  {
+    "date": "20220630",
+    "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20220630&fields=CERT,NAME,REPDTE,INSALL,BKCLASS,ACTEVT,ASSET,LNLSNET,DEPDOM,DEPIDOM,DEPNIDOM,NIMQ,NIMYQ,ERNAST2,INTINQ,EINTXQ,ROAQ,EEFFQ,IEFFQ,NIM,FOR&limit=10000",
+    "records": 4838,
+    "index": "risview_20261119164126",
+    "sha256": "857aa249f092475c171c322c06bd1f7e9c8eb540b3b690495c03538423049dc0"
+  },
+  {
+    "date": "20220930",
+    "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20220930&fields=CERT,NAME,REPDTE,INSALL,BKCLASS,ACTEVT,ASSET,LNLSNET,DEPDOM,DEPIDOM,DEPNIDOM,NIMQ,NIMYQ,ERNAST2,INTINQ,EINTXQ,ROAQ,EEFFQ,IEFFQ,NIM,FOR&limit=10000",
+    "records": 4813,
+    "index": "risview_20261119164126",
+    "sha256": "f8794f19bfad71fc5044558f587a60f58166f8fc49054572a09bddae7327fd87"
+  },
+  {
+    "date": "20221231",
+    "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20221231&fields=CERT,NAME,REPDTE,INSALL,BKCLASS,ACTEVT,ASSET,LNLSNET,DEPDOM,DEPIDOM,DEPNIDOM,NIMQ,NIMYQ,ERNAST2,INTINQ,EINTXQ,ROAQ,EEFFQ,IEFFQ,NIM,FOR&limit=10000",
+    "records": 4773,
+    "index": "risview_20261119164126",
+    "sha256": "a30ae127e30622cb5515f84cee1036dd44c6b216d633df93995b9609b17f88ba"
+  },
+  {
+    "date": "20230331",
+    "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20230331&fields=CERT,NAME,REPDTE,INSALL,BKCLASS,ACTEVT,ASSET,LNLSNET,DEPDOM,DEPIDOM,DEPNIDOM,NIMQ,NIMYQ,ERNAST2,INTINQ,EINTXQ,ROAQ,EEFFQ,IEFFQ,NIM,FOR&limit=10000",
+    "records": 4740,
+    "index": "risview_20261119164126",
+    "sha256": "10d99c5d5ca1a9b0595c67c6e72ab64b9e825cde41712e27d41a429e15375cce"
+  },
+  {
+    "date": "20230630",
+    "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20230630&fields=CERT,NAME,REPDTE,INSALL,BKCLASS,ACTEVT,ASSET,LNLSNET,DEPDOM,DEPIDOM,DEPNIDOM,NIMQ,NIMYQ,ERNAST2,INTINQ,EINTXQ,ROAQ,EEFFQ,IEFFQ,NIM,FOR&limit=10000",
+    "records": 4714,
+    "index": "risview_20261119164126",
+    "sha256": "7e5bcb5e807aec5cdba41b6ee9a9347c897123b42ed3f07228b62bac5b81c87f"
+  },
+  {
+    "date": "20230930",
+    "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20230930&fields=CERT,NAME,REPDTE,INSALL,BKCLASS,ACTEVT,ASSET,LNLSNET,DEPDOM,DEPIDOM,DEPNIDOM,NIMQ,NIMYQ,ERNAST2,INTINQ,EINTXQ,ROAQ,EEFFQ,IEFFQ,NIM,FOR&limit=10000",
+    "records": 4686,
+    "index": "risview_20261119164126",
+    "sha256": "e6f9eb27a7fba50f772e8c1a609fdb6495127d23fe05eaf5a5a1e7a9694fb1ea"
+  },
+  {
+    "date": "20231231",
+    "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20231231&fields=CERT,NAME,REPDTE,INSALL,BKCLASS,ACTEVT,ASSET,LNLSNET,DEPDOM,DEPIDOM,DEPNIDOM,NIMQ,NIMYQ,ERNAST2,INTINQ,EINTXQ,ROAQ,EEFFQ,IEFFQ,NIM,FOR&limit=10000",
+    "records": 4658,
+    "index": "risview_20261119164126",
+    "sha256": "fb492f22071ebdfce7d0bbeaa27f7b52e7b18d064a30c51f01c2e8d8c1b36693"
+  },
+  {
+    "date": "20240331",
+    "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20240331&fields=CERT,NAME,REPDTE,INSALL,BKCLASS,ACTEVT,ASSET,LNLSNET,DEPDOM,DEPIDOM,DEPNIDOM,NIMQ,NIMYQ,ERNAST2,INTINQ,EINTXQ,ROAQ,EEFFQ,IEFFQ,NIM,FOR&limit=10000",
+    "records": 4640,
+    "index": "risview_20261119164126",
+    "sha256": "5004e32fe3f00f66f0e138bcc07365f001890feec32633e4903bbaf4af670bbf"
+  },
+  {
+    "date": "20240630",
+    "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20240630&fields=CERT,NAME,REPDTE,INSALL,BKCLASS,ACTEVT,ASSET,LNLSNET,DEPDOM,DEPIDOM,DEPNIDOM,NIMQ,NIMYQ,ERNAST2,INTINQ,EINTXQ,ROAQ,EEFFQ,IEFFQ,NIM,FOR&limit=10000",
+    "records": 4610,
+    "index": "risview_20261119164126",
+    "sha256": "43ea0549e05c0595205e72464ef6fbd09eb3a9126129e924a66c3b00c601e1db"
+  },
+  {
+    "date": "20240930",
+    "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20240930&fields=CERT,NAME,REPDTE,INSALL,BKCLASS,ACTEVT,ASSET,LNLSNET,DEPDOM,DEPIDOM,DEPNIDOM,NIMQ,NIMYQ,ERNAST2,INTINQ,EINTXQ,ROAQ,EEFFQ,IEFFQ,NIM,FOR&limit=10000",
+    "records": 4589,
+    "index": "risview_20261119164126",
+    "sha256": "ab6be92930eb0b725805948f2667f52cc8fb2dbf57f3774ed174192c28d67ba8"
+  },
+  {
+    "date": "20241231",
+    "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20241231&fields=CERT,NAME,REPDTE,INSALL,BKCLASS,ACTEVT,ASSET,LNLSNET,DEPDOM,DEPIDOM,DEPNIDOM,NIMQ,NIMYQ,ERNAST2,INTINQ,EINTXQ,ROAQ,EEFFQ,IEFFQ,NIM,FOR&limit=10000",
+    "records": 4560,
+    "index": "risview_20261119164126",
+    "sha256": "e95f0cb01975f058a73cf0ba3cf5b5b06a94fa33d5e3aa35dfdb429a78185655"
+  },
+  {
+    "date": "20250331",
+    "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20250331&fields=CERT,NAME,REPDTE,INSALL,BKCLASS,ACTEVT,ASSET,LNLSNET,DEPDOM,DEPIDOM,DEPNIDOM,NIMQ,NIMYQ,ERNAST2,INTINQ,EINTXQ,ROAQ,EEFFQ,IEFFQ,NIM,FOR&limit=10000",
+    "records": 4536,
+    "index": "risview_20261119164126",
+    "sha256": "509262cb7423ccc5cd7421808726d8fe6364d3746c8158ff884454902b726d97"
+  },
+  {
+    "date": "20250630",
+    "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20250630&fields=CERT,NAME,REPDTE,INSALL,BKCLASS,ACTEVT,ASSET,LNLSNET,DEPDOM,DEPIDOM,DEPNIDOM,NIMQ,NIMYQ,ERNAST2,INTINQ,EINTXQ,ROAQ,EEFFQ,IEFFQ,NIM,FOR&limit=10000",
+    "records": 4494,
+    "index": "risview_20261119164126",
+    "sha256": "9e152998eb9000a348a238f11927333d606e83ad7a666dd478b2703f842499b0"
+  },
+  {
+    "date": "20250930",
+    "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20250930&fields=CERT,NAME,REPDTE,INSALL,BKCLASS,ACTEVT,ASSET,LNLSNET,DEPDOM,DEPIDOM,DEPNIDOM,NIMQ,NIMYQ,ERNAST2,INTINQ,EINTXQ,ROAQ,EEFFQ,IEFFQ,NIM,FOR&limit=10000",
+    "records": 4452,
+    "index": "risview_20261119164126",
+    "sha256": "1f847d7ebcd7fc66e65dfa802a5c70999d0990f2e718e8f13e34b3c925efc18b"
+  },
+  {
+    "date": "20251231",
+    "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20251231&fields=CERT,NAME,REPDTE,INSALL,BKCLASS,ACTEVT,ASSET,LNLSNET,DEPDOM,DEPIDOM,DEPNIDOM,NIMQ,NIMYQ,ERNAST2,INTINQ,EINTXQ,ROAQ,EEFFQ,IEFFQ,NIM,FOR&limit=10000",
+    "records": 4411,
+    "index": "risview_20261119164126",
+    "sha256": "15c5ff934a39b5582f8a7727fab5a15675974983c684fcf4625a21a34d8aa5f8"
+  },
+  {
+    "date": "20260331",
+    "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20260331&fields=CERT,NAME,REPDTE,INSALL,BKCLASS,ACTEVT,ASSET,LNLSNET,DEPDOM,DEPIDOM,DEPNIDOM,NIMQ,NIMYQ,ERNAST2,INTINQ,EINTXQ,ROAQ,EEFFQ,IEFFQ,NIM,FOR&limit=10000",
+    "records": 4353,
+    "index": "risview_20261119164126",
+    "sha256": "1475ff482d46687cf7a2b745868c8ecbf8ea8095e83bc2934030e743e17f70b1"
+  },
+  {
+    "date": "20260630",
+    "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20260630&fields=CERT,NAME,REPDTE,INSALL,BKCLASS,ACTEVT,ASSET,LNLSNET,DEPDOM,DEPIDOM,DEPNIDOM,NIMQ,NIMYQ,ERNAST2,INTINQ,EINTXQ,ROAQ,EEFFQ,IEFFQ,NIM,FOR&limit=10000",
+    "records": 4314,
+    "index": "risview_20261119164126",
+    "sha256": "7d87f7a828a838f316c2ebdf30d6259f590f7ce39507c8b3ac2e99e683e99556"
+  },
+  {
+    "date": "20260930",
+    "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20260930&fields=CERT,NAME,REPDTE,INSALL,BKCLASS,ACTEVT,ASSET,LNLSNET,DEPDOM,DEPIDOM,DEPNIDOM,NIMQ,NIMYQ,ERNAST2,INTINQ,EINTXQ,ROAQ,EEFFQ,IEFFQ,NIM,FOR&limit=10000",
+    "records": 4284,
+    "index": "risview_20261119164126",
+    "sha256": "4ec7300159bab5b9f73a2d773926c374e898718190bb6703cf7190d814fcde0c"
+  }
+]
