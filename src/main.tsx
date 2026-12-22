@@ -27,6 +27,7 @@ function read(){
 }
 function App({data}:{data:Book}){
  const [state,set]=useState(read)
+ useEffect(()=>{if(["#bridge","#scenario"].includes(location.hash))document.getElementById(location.hash.slice(1))?.scrollIntoView()},[])
  const choices=data.banks.filter(r=>r.REPDTE===data.nation.at(-1)!.REPDTE)
  const id=choices.find(r=>r.CERT===state.id)?.CERT??12368
  const historyRows=data.banks.filter(r=>r.CERT===id)

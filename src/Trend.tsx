@@ -14,6 +14,6 @@ export function Trend({rows,nation}:{rows:Bank[],nation:US[]}){
  {rows.map((b,i)=><g key={b.REPDTE}>
  {flagged(b)&&<rect transform={'translate('+x(i)+' '+y(values[i]!)+') rotate(45)'} x="-4" y="-4" width="8" height="8" fill="#d18a27"/>}
  {i===rows.length-1&&<circle cx={x(i)} cy={y(values[i]!)} r="5" fill="#007b64"/>}
- {[0,Math.floor((rows.length-1)/2),rows.length-1].includes(i)&&<text x={x(i)} y="200" textAnchor="middle">{period(b.REPDTE)}</text>}</g>)}</svg>
+ {[0,Math.floor((rows.length-1)/2),rows.length-1].includes(i)&&<text x={x(i)} y="200" textAnchor={i===rows.length-1?"end":"middle"}>{period(b.REPDTE)}</text>}</g>)}</svg>
  <details><summary>Quarterly values & flags</summary><table><thead><tr><th>Period</th><th>Bank</th><th>US</th><th>Event / gap*</th></tr></thead><tbody>{rows.map((b,i)=><tr key={b.REPDTE}><td>{period(b.REPDTE)}</td><td>{pct(margin(b))}</td><td>{pct(baseline[i]!)}</td><td>{b.ACTEVT??'—'} / {b.gap}</td></tr>)}</tbody></table><p>* FDIC merger or closure activity code / change in year-to-date income less reported quarterly net interest income ($000). Trend includes flagged observations.</p></details></section>
 }
