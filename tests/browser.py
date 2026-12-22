@@ -2,6 +2,8 @@
 
 from pathlib import Path
 import csv
+from urllib.parse import unquote
+from io import StringIO
 import json
 import os
 from playwright.sync_api import sync_playwright
@@ -78,6 +80,44 @@ with sync_playwright() as pw:
         page.goto(url + "?bank=bad&quarter=bad&shock=-2&mix=102")
         assert page.locator("select").first.input_value() == "12368"
         assert sliders.first.input_value() == "25" and sliders.last.input_value() == "5"
+        if width == 320:
+            tested = 0
+            for summary in page.locator("summary").all():
+                summary.press("Enter")
+            for i, r in enumerate(data["banks"]):
+                if i % 31 == 0:
+                    page.locator("select").first.select_option(str(r["CERT"]))
+                    continue
+                page.locator("select").last.select_option(r["REPDTE"])
+                prev = data["banks"][i - 1]
+                blocked = any(t["ACTEVT"] or t["gap"] for t in (prev, r))
+                assert ("withheld" in page.inner_text("#bridge")) == blocked
+                href = page.locator("a[download]").get_attribute("href")
+                rows = list(csv.reader(StringIO(unquote(href.split(",", 1)[1]))))
+                fields = {line[0]: line[1] for line in rows if len(line) > 1}
+                assert (
+                    fields["Quarter end"] == r["REPDTE"]
+                    and int(rows[0][1]) == r["CERT"]
+                )
+                assert ("volume" in fields) != blocked
+                if not blocked:
+                    change = sum(
+                        float(fields[k])
+                        for k in ["volume", "yield", "funding", "interaction"]
+                    )
+                    assert abs(change - r["NIMQ"] + prev["NIMQ"]) < 1e-6
+                assert (
+                    abs(
+                        float(fields["Added $000/year"])
+                        - r["DEPIDOM"] * 0.0025
+                        - r["DEPNIDOM"] * 0.05 * 0.0225
+                    )
+                    < 1e-6
+                )
+                assert page.evaluate("document.documentElement.scrollWidth") <= width
+                tested += 1
+            assert tested == 90
+            print(tested, "selections passed")
         print(width, "passed")
         page.close()
     browser.close()
