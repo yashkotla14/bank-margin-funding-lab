@@ -17,3 +17,9 @@ export function bridge(a:Bank,b:Bank){
  return {volume:volume*margin(a)/400,yield:dy*a.ERNAST2/400,funding:-dc*a.ERNAST2/400,interaction:volume*(dy-dc)/400}
 }
 export function flagged(b:Bank){return Boolean(b.gap||b.ACTEVT)}
+export function stress(b:Bank,shock:number,migrate:number){
+ if(!Number.isFinite(shock+migrate)||shock<0||shock>200||migrate<0||migrate>100)throw RangeError()
+ const moved=b.DEPNIDOM*migrate/100
+ const added=b.DEPIDOM*shock/10000+moved*(200+shock)/10000
+ return {moved,added,drag:10000*added/b.ERNAST2}
+}
