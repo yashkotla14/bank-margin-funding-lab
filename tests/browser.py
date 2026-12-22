@@ -19,6 +19,9 @@ with sync_playwright() as pw:
         page.goto(url)
         page.wait_for_selector("article", timeout=5000)
         assert "$27M" in page.inner_text("article")
+        assert "vs prior quarter" in page.inner_text("article h2")
+        assert "Funding burden" in page.inner_text("#bridge")
+        assert "146,968" in page.inner_text("footer")
         page.screenshot(path=f"cache/brief-{width}.png", full_page=True)
         page.keyboard.press("Tab")
         assert page.locator(":focus").get_attribute("href") == "#scenario"
@@ -103,7 +106,12 @@ with sync_playwright() as pw:
                 if not blocked:
                     change = sum(
                         float(fields[k])
-                        for k in ["volume", "yield", "funding", "interaction"]
+                        for k in [
+                            "volume",
+                            "yield",
+                            "Funding burden contribution",
+                            "interaction",
+                        ]
                     )
                     assert abs(change - r["NIMQ"] + prev["NIMQ"]) < 1e-6
                 assert (

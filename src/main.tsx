@@ -34,7 +34,7 @@ function Attribution({ a, b }: { a: Bank; b: Bank }) {
         </p>
       ) : (
         <>
-          {["Asset volume", "Asset yield", "Funding cost", "Interaction"].map(
+          {["Asset volume", "Asset yield", "Funding burden", "Interaction"].map(
             (name, i) => {
               const v = amounts[i]!,
                 w = (50 * Math.abs(v)) / max;
@@ -73,13 +73,14 @@ function Attribution({ a, b }: { a: Bank; b: Bank }) {
           </p>
         ))}
         <p>
-          Asset yield {sign((yieldRate(b) - yieldRate(a)) * 100)} · Funding cost{" "}
-          {sign((cost(b) - cost(a)) * 100)}.
+          Asset yield {sign((yieldRate(b) - yieldRate(a)) * 100)} · Funding
+          burden {sign((cost(b) - cost(a)) * 100)}.
         </p>
         <p>
-          Volume uses prior margin. Yield and funding changes use prior average
-          earning assets. Interaction captures both changing together. Mix and
-          pricing are combined within rates. Display rounding can affect sums.
+          Volume uses prior margin. Yield and funding burden changes use prior
+          average earning assets. Interaction captures both changing together.
+          Mix and pricing are combined within rates. Display rounding can affect
+          sums.
         </p>
       </details>
     </section>
@@ -165,6 +166,7 @@ function App({ data }: { data: Book }) {
           <div>
             <small>Quarterly treasury brief</small>
             <h1>Margin review</h1>
+            <p className="scope">3 example banks · 90 selectable cases</p>
           </div>
           <label>
             Insured bank
@@ -207,7 +209,7 @@ function App({ data }: { data: Book }) {
               ) : (
                 <>
                   Net interest income {delta >= 0 ? "rose" : "fell"}{" "}
-                  {money(Math.abs(delta))}.
+                  {money(Math.abs(delta))} vs prior quarter.
                 </>
               )}
             </h2>
@@ -236,7 +238,7 @@ function App({ data }: { data: Book }) {
           {[
             ["Net interest income", money(b.NIMQ), "This quarter"],
             ["Asset yield", pct(yieldRate(b)), "Interest earned"],
-            ["Funding cost", pct(cost(b)), "All interest paid"],
+            ["Funding burden", pct(cost(b)), "All interest paid"],
             ["Noninterest deposits", pct(freeShare(b)), "Of domestic deposits"],
             ["Return on assets", pct(b.ROAQ), "Annualized"],
             [
@@ -252,6 +254,12 @@ function App({ data }: { data: Book }) {
             </div>
           ))}
         </div>
+        <p className="guide">
+          <strong>Net interest margin (NIM)</strong> shows what the bank keeps
+          after paying interest, per dollar of average earning assets each year.{" "}
+          <strong>Funding burden</strong> is annualized interest expense divided
+          by those same assets. One basis point (bp) is 0.01 percentage point.
+        </p>
         <div className="grid">
           <Trend
             rows={historyRows.slice(0, i + 1)}
@@ -358,9 +366,9 @@ function App({ data }: { data: Book }) {
               Net interest income equals interest earned less interest paid.
               Multiply each quarterly amount by four and divide by two-point
               average earning assets ({billion(b.ERNAST2)}) for annualized
-              yield, funding cost and margin. Funding cost includes nondeposit
-              expense. 100 basis points (bp) = one percentage point. Changes use
-              unrounded inputs.
+              yield, funding burden and margin. Funding burden includes
+              nondeposit expense. 100 basis points (bp) = one percentage point.
+              Changes use unrounded inputs.
             </p>
             <p>
               Return on assets measures annualized net income relative to
@@ -372,6 +380,11 @@ function App({ data }: { data: Book }) {
             <a href="https://api.fdic.gov/banks/docs/">FDIC BankFind</a> ·{" "}
             <a href="/sources.json">Source checksums</a>
           </details>
+          <p>
+            National coverage across 31 quarterly snapshots totals 146,968
+            insured-bank observations. The selector covers 3 example banks and
+            90 cases.
+          </p>
           <p>
             Independent portfolio research · FDIC quarterly filings through Q3
             2026 · No institutional affiliation

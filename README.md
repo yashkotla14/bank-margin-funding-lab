@@ -2,6 +2,7 @@
 
 **Regions Bank earned $27M more net interest income in Q3 2026.** Follow the change from quarterly filings to deposit pricing sensitivity in an independent treasury case study.
 
+The national analysis uses 31 quarterly FDIC snapshots with 146,968 insured-bank observations. The dashboard offers 90 cases across 3 example banks and 30 selectable quarters. Q1 2019 supplies the prior-quarter baseline. Funding burden means annualized interest expense divided by average earning assets.
 [Executive memo](MEMO.md) · [Methods](METHODS.md) · [Review log](REVIEW.md) · [Mobile view](docs/mobile.png) · [Product requirements](PRD.md) · [Project context](PROJECT_CONTEXT.md)
 
 ![Production treasury brief with the quarterly bridge and hypothetical pricing check](docs/desktop.png)

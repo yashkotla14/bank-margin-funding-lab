@@ -4,7 +4,7 @@
 
 ## What moved
 
-Net interest income rose **$27 million** from $1.290 billion in Q2 to $1.317 billion in Q3. Interest income increased $38 million while interest expense increased $11 million. The annualized margin rose **7.34 basis points** to 3.82%. Yield gained 10.36 basis points and the cost of funding earning assets rose 3.02 basis points. Annualized return on assets rose from 1.47% to 1.57%. Credit costs and other income also affect that return.
+Net interest income rose **$27 million** from $1.290 billion in Q2 to $1.317 billion in Q3. Interest income increased $38 million while interest expense increased $11 million. The annualized margin rose **7.34 basis points** to 3.82%. Yield gained 10.36 basis points and the funding burden (annualized interest expense divided by average earning assets) rose 3.02 basis points. Annualized return on assets rose from 1.47% to 1.57%. Credit costs and other income also affect that return.
 
 | Accounting contribution | Quarterly change |
 |---|---:|

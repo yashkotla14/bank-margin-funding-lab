@@ -404,3 +404,29 @@ footer {
     font-size: 12px;
   }
 }
+.guide,
+.scope {
+  font-size: 14px;
+}
+.scope {
+  margin-top: 6px;
+}
+.guide {
+  margin: -4px 0 22px;
+  max-width: 1050px;
+}
+.guide strong {
+  color: #122f3a;
+}
+.bar {
+  grid-template-columns: 120px 1fr 94px;
+}
+@media (max-width: 660px) {
+  .bar {
+    grid-template-columns: 96px 1fr 80px;
+  }
+  .guide,
+  .scope {
+    font-size: 13px;
+  }
+}

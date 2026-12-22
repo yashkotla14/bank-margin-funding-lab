@@ -35,7 +35,7 @@ export function csv(
         : f === yieldRate
           ? "Yield"
           : f === cost
-            ? "Funding burden"
+            ? "Funding burden (interest expense / avg earning assets, annualized)"
             : "Noninterest share",
       f(a),
       f(b),
@@ -46,7 +46,13 @@ export function csv(
     ...Object.entries(n),
     ["Bridge", blocked ? "Suppressed: event or gap" : "Quarterly change"],
   );
-  if (!blocked) rows.push(...Object.entries(bridge(a, b)));
+  if (!blocked)
+    rows.push(
+      ...Object.entries(bridge(a, b)).map(([key, value]) => [
+        key === "funding" ? "Funding burden contribution" : key,
+        value,
+      ]),
+    );
   rows.push(
     ["Scenario only", "annual"],
     [
