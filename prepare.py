@@ -14,6 +14,8 @@ def rows(query):
     return [dict(zip([c[0] for c in cur.description], row)) for row in cur.fetchall()]
 
 def load():
+    if not __debug__:
+        raise RuntimeError("Run without optimization to retain audit assertions")
     manifest=[]
     for date in dates:
         raw=(cache/date).read_bytes()
@@ -45,7 +47,7 @@ def casebook():
     assert [r['REPDTE'] for r in nation]==dates
     case_rows=rows(f"""select CERT, NAME, REPDTE, ASSET, LNLSNET, ACTEVT, ERNAST2,
         INTINQ,EINTXQ,NIMQ,NIMYQ,ROAQ,EEFFQ,IEFFQ,DEPDOM,DEPIDOM,DEPNIDOM,
-        NIM - coalesce(lag(NIM) over(partition by CERT,left(REPDTE,4) order by REPDTE),0) as check_nii
+        case when substr(REPDTE,5,2)='03' then NIM else NIM - lag(NIM) over(partition by CERT,left(REPDTE,4) order by REPDTE) end as check_nii
         from bank where CERT in {cases} and eligible order by CERT,REPDTE""")
     assert len(case_rows)==len(cases)*len(dates)
     for r in case_rows:
@@ -64,6 +66,9 @@ def peers(r):
 
 if __name__=="__main__":
     manifest=load()
+    pinned=out/"sources.json"
+    if pinned.exists() and manifest!=json.loads(pinned.read_text()):
+        raise ValueError("Input differs from pinned BankFind release. Review the new vintage before replacing sources.json.")
     data=casebook()
     for bank in data["banks"]:
         bank["peers"]=peers(bank)
