@@ -39,7 +39,7 @@ function App({data}:{data:Book}){
  const delta=b.NIMQ-a.NIMQ
  const change=(margin(b)-margin(a))*100
  useEffect(()=>{history.replaceState(null,'','?bank='+id+'&quarter='+n.REPDTE+'&shock='+shock+'&mix='+mix+location.hash)},[id,n,shock,mix])
- const action='Review renewal pricing on '+billion(b.DEPIDOM)+' of interest-bearing domestic deposits.'
+ const action='Review renewal pricing on '+billion(b.DEPIDOM)+' of interest-bearing domestic deposits.' 
  const diff=(v:number)=>money(Math.abs(v))+(v>=0?' more':' less')
  return <>
  <header><nav><strong><span className="logo">▂▅▇</span> Margin & Funding Lab</strong><a href="#scenario">Stress test ↓</a><a download={'FDIC-'+id+'-'+b.REPDTE+'.csv'} href={'data:text/csv;charset=utf-8,'+encodeURIComponent(csv(a,b,n,shock,mix,blocked))}>↓ Evidence CSV</a></nav></header>
@@ -51,13 +51,13 @@ function App({data}:{data:Book}){
  {blocked?<p>Structural activity or a filing gap affects this quarter or the prior one. See the filing evidence below.</p>:<p>The bank earned {diff(b.INTINQ-a.INTINQ)} in interest and paid {diff(b.EINTXQ-a.EINTXQ)} than last quarter. {action}</p>}
  <a href="#bridge">See the evidence →</a></div>
  <div className="hero"><small>Net interest margin</small><strong>{pct(margin(b))}</strong>{blocked?'Comparison withheld':sign(change)+' vs prior quarter'}</div></article>
- <div className="metrics">{[['Net interest income',money(b.NIMQ),'This quarter'],['Asset yield',pct(yieldRate(b)),'Interest earned'],['Funding cost',pct(cost(b)),'Interest paid'],['Noninterest deposits',pct(freeShare(b)),'Of domestic deposits'],['Return on assets',pct(b.ROAQ),'Annualized'],['Efficiency ratio',pct(100*b.EEFFQ/b.IEFFQ),'Expense / revenue']].map(([name,v,sub])=><div key={name}>{name}<strong>{v}</strong><span>{sub}</span></div>)}</div>
+ <div className="metrics">{[['Net interest income',money(b.NIMQ),'This quarter'],['Asset yield',pct(yieldRate(b)),'Interest earned'],['Funding cost',pct(cost(b)),'All interest paid'],['Noninterest deposits',pct(freeShare(b)),'Of domestic deposits'],['Return on assets',pct(b.ROAQ),'Annualized'],['Efficiency ratio',pct(100*b.EEFFQ/b.IEFFQ),'Expense / revenue']].map(([name,v,sub])=><div key={name}>{name}<strong>{v}</strong><span>{sub}</span></div>)}</div>
  <div className="grid"><Trend rows={historyRows.slice(0,i+1)} nation={data.nation.slice(0,i+1)}/><Attribution a={a} b={b}/>
  <section><small>Observed · {period(b.REPDTE)}</small><h2>How does the bank compare?</h2>
  <div className="sum">Bank margin<strong>{pct(margin(b))}</strong></div>
  <div className="sum">Peer median · {b.peers.length} banks<strong>{peer===null?'Below floor':pct(peer)}</strong></div>
  <div className="sum">US industry · weighted<strong>{pct(usMargin(n))}</strong></div>
- <p>{n.used.toLocaleString()} of {n.banks.toLocaleString()} insured institutions eligible. Total industry assets {billion(n.assets)}. Margin uses summed income and average earning assets for eligible banks.</p>
+ <p>{n.used.toLocaleString()} of {n.banks.toLocaleString()} insured institutions eligible. Total industry assets ${(n.assets/1e9).toFixed(2)}T. Margin uses summed income and average earning assets for eligible banks.</p>
  <details><summary>Inspect the peer group</summary><p>Same quarter, half to twice {billion(b.ASSET)} in assets, net loans/assets within 15 percentage points of {pct(100*b.LNLSNET/b.ASSET)}. Excludes this certificate and event flags. Minimum five for a median.</p>
  <table><thead><tr><th>Bank</th><th>Assets</th><th>Margin</th></tr></thead><tbody>{b.peers.map(p=><tr key={p.CERT}><td>{p.NAME} · {p.CERT}</td><td>{billion(p.ASSET)}</td><td>{pct(margin(p))}</td></tr>)}</tbody></table></details>
  </section>
@@ -66,6 +66,7 @@ function App({data}:{data:Book}){
  <label>Unpaid balances moving to paid <b>{mix}%</b><input type="range" max="100" value={mix} onChange={e=>set({...state,mix:+e.target.value})}/></label>
  <div className="sum" aria-live="polite">Added annual expense<strong>{money(scenario.added)}</strong></div>
  <p>Margin drag {scenario.drag.toFixed(2)} bp. All {billion(b.DEPIDOM)} paid domestic deposits reprice immediately. {billion(scenario.moved)} of {billion(b.DEPNIDOM)} unpaid moves at 2% plus the shock. Flat balances and asset yield. No behavioral forecast.</p>
+ {!blocked&&delta>0&&b.DEPIDOM>0&&<p><strong>Pricing check.</strong> With zero migration, a {(delta*40000/b.DEPIDOM).toFixed(2)} bp increase on the paid balance would absorb this quarter’s {money(delta)} gain if it repeated for four quarters.</p>}
  <button onClick={()=>set({...state,shock:0,mix:0})}>Zero both assumptions</button>
  </section></div>
  <footer><details><summary>Definitions, sources & limitations</summary>

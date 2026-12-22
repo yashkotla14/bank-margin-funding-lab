@@ -39,6 +39,9 @@ with sync_playwright() as pw:
         added=(bank["DEPIDOM"]*.0026+bank["DEPNIDOM"]*.05*.0226)
         assert abs(float(fields["Added $000/year"])-added)<1e-6
         assert "$"+f"{added/1000:,.2f}".rstrip("0").rstrip(".")+"M" in page.inner_text("#scenario")
+        assert abs(float(fields["Drag bp"])-added*10000/bank["ERNAST2"])<1e-8
+        assert "11.96 bp" in page.inner_text("#scenario")
+        assert round(float(fields["Zero migration offset bp for annualized gain"]),2)==11.96
         assert fields["Shock bp"]=="26" and fields["Migration %"]=="5"
         assert len(rows[rows.index(next(row for row in rows if row[:2]==["CERT","Name"]))+1:])==10
         page.locator("button").press("Enter")
