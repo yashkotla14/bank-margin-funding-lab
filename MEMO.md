@@ -19,6 +19,6 @@ Figures use unrounded inputs and may differ by $0.01M when displayed. Margin exc
 
 If the $27 million increase repeated for four quarters, **11.96 basis points** of additional annual interest on the paid domestic balance would offset the resulting $108 million, assuming no migration. This is a scale comparison. It gives no estimate of customer response.
 
-A separate stress case raises rates by 25 basis points and moves 5% of unpaid deposits into accounts paying 2.25%. Annual expense rises $225.835 million on existing balances and $46.032 million on migrated balances, equivalent to 19.68 basis points of margin in total. The scenario holds assets and total deposits flat and assumes immediate repricing.
+A separate stress case raises rates by 25 basis points and moves 5% of unpaid deposits into accounts paying 2.25%. Annual expense rises $225.835 million on existing balances and $46.032 million on migrated balances, equivalent to 19.69 basis points of margin in total. The scenario holds assets and total deposits flat and assumes immediate repricing.
 
 [FDIC BankFind](https://api.fdic.gov/banks/docs/) · Certificate 12368 · June and September 2026 · [Methods](METHODS.md). Independent portfolio research.
